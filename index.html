@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atlante delle mosse · Chess Move Atlas</title>
   <meta name="theme-color" content="#f8f6ee">
-  <meta name="description" content="48 match mondiali di scacchi dal 1886 al 2024. Esplora i poster e segui le traiettorie di 955 partite, mossa per mossa.">
+  <meta name="description" content="49 match mondiali di scacchi dal 1886 al 2026. Esplora i poster e segui le traiettorie di 968 partite, mossa per mossa.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Atlante delle mosse · Chess Move Atlas">
-  <meta property="og:description" content="I mondiali di scacchi in 48 poster interattivi, da Steinitz e Zukertort a Gukesh e Ding Liren.">
+  <meta property="og:description" content="I mondiali di scacchi in 49 poster interattivi, da Steinitz e Zukertort a Sindarov e Gukesh.">
   <meta property="og:url" content="https://nomeutentepippo.github.io/chess-move-atlas-web/">
   <meta property="og:image" content="https://nomeutentepippo.github.io/chess-move-atlas-web/studi/anteprima_partita_06_alpha03.png">
   <link rel="icon" href="cavallo.svg">
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="poster/26_1972_fischer_spassky.svg" as="fetch" crossorigin>
-  <link rel="stylesheet" href="stile.css">
-  <script defer src="atlante.js"></script>
-  <script defer src="mostra.js"></script>
+  <link rel="stylesheet" href="stile.css?v=2026">
+  <script defer src="atlante.js?v=2026"></script>
+  <script defer src="mostra.js?v=2026"></script>
 </head>
 <body id="inizio">
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -36,16 +36,19 @@
     <nav id="nav" aria-label="Navigazione principale">
       <a href="#poster">I poster</a><a href="#guida">Come si legge</a><a href="#studi">Studi</a>
     </nav>
-    <a class="download button" href="https://github.com/nomeutentepippo/chess-move-atlas-web/releases/download/v1.0.0/atlante_mosse_1886_2024.pdf" title="Scarica la raccolta completa, 20,6 MB"><svg aria-hidden="true"><use href="#download"/></svg><span>Scarica il </span>PDF</a>
+    <a class="download button" href="https://github.com/nomeutentepippo/chess-move-atlas-web/releases/download/v1.1.0/atlante_mosse_1886_2026.pdf" title="Scarica la raccolta completa, 20,9 MB"><svg aria-hidden="true"><use href="#download"/></svg><span>Scarica il </span>PDF</a>
     <button id="mobile" class="icon" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button>
   </header>
   <main>
     <section class="wrap hero" aria-labelledby="titolo">
       <div class="copy">
-        <p class="eyebrow"><span class="line"></span>Mondiali di scacchi&nbsp; / &nbsp;1886–2024</p>
+        <p class="eyebrow"><span class="line"></span>Mondiali di scacchi&nbsp; / &nbsp;1886–2026</p>
         <h1 id="titolo">Atlante<br>delle mosse<span>.</span></h1>
-        <p class="intro">Le traiettorie di 955 partite di scacchi in 48 poster. Ogni linea unisce due caselle, ogni colore segue un giocatore.</p>
-        <a class="button primary" href="#poster">Esplora i poster <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p class="intro">Le traiettorie di 968 partite di scacchi in 49 poster. Ogni linea unisce due caselle, ogni colore segue un giocatore.</p>
+        <div class="heroLinks">
+          <a class="button primary" href="#poster">Esplora i poster <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="inline" href="#2026">Ginevra 2026 <svg aria-hidden="true"><use href="#open"/></svg></a>
+        </div>
       </div>
       <figure aria-label="Partite in primo piano">
         <a id="example" href="#1972/06" aria-label="Esplora la partita 6 del 1972">
@@ -64,7 +67,7 @@
     <section id="poster" class="section">
       <div class="wrap">
         <div class="sectionHead">
-          <h2>I poster <sup id="total" aria-live="polite">48</sup></h2>
+          <h2>I poster <sup id="total" aria-live="polite">49</sup></h2>
           <label class="search"><svg aria-hidden="true"><use href="#lens"/></svg><input id="query" type="search" aria-label="Cerca giocatore, anno o città" placeholder="Cerca giocatore, anno o città" autocomplete="off"></label>
         </div>
         <div id="periods" role="group" aria-label="Filtra per periodo"></div>
@@ -85,9 +88,9 @@
           <div><svg aria-hidden="true" viewBox="0 0 68 48"><path d="M19 41h30v-5l-4-1-6-15 4-4h-5a7 7 0 1 0-8 0h-5l4 4-6 15-4 1Z" opacity=".65"/></svg><p><strong>La posizione finale</strong>I contorni leggeri dei pezzi mostrano l’ultima posizione registrata. Apri una partita e sposta il cursore per vedere in quale ordine si intrecciano le mosse.</p></div>
           <details>
             <summary>Quali mondiali sono inclusi?<svg><use href="#plus"/></svg></summary>
-            <p>La raccolta segue il titolo classico dal 1886 al 2024. Include il match interrotto del 1984–85 e, durante la scissione, i match del 1993, 1995, 2000 e 2004. Restano fuori il ramo FIDE separato, i tornei del 1948 e del 2007 e l’assegnazione senza gioco del 1975.</p>
-            <p>Le 955 partite giocate comprendono 19 spareggi rapid (R). Nel 1892 gli spareggi classici sono segnati con S. Due schede aggiuntive, <a href="#1972/02">1972, partita 2</a> e <a href="#2006/05">2006, partita 5</a>, registrano una sconfitta per forfait senza mosse.</p>
-            <p>I formulari provengono da <a href="https://www.pgnmentor.com/files.html">PGN Mentor</a>, OlimpBase (<a href="https://www.olimpbase.org/ind-wcc/wc1972-wch.html">1972</a> e <a href="https://www.olimpbase.org/ind-wcc/wc1981-wch.html">1981</a>) e <a href="https://theweekinchess.com/chessnews/events/world-chess-championship-2023">The Week in Chess</a>.</p>
+            <p>La raccolta segue il titolo classico dal 1886 al 2026. Include il match interrotto del 1984–85 e, durante la scissione, i match del 1993, 1995, 2000 e 2004. Restano fuori il ramo FIDE separato, i tornei del 1948 e del 2007 e l’assegnazione senza gioco del 1975.</p>
+            <p>Le 968 partite giocate comprendono 19 spareggi rapid (R). Nel 1892 gli spareggi classici sono segnati con S. Due schede aggiuntive, <a href="#1972/02">1972, partita 2</a> e <a href="#2006/05">2006, partita 5</a>, registrano una sconfitta per forfait senza mosse.</p>
+            <p>I formulari provengono da <a href="https://www.pgnmentor.com/files.html">PGN Mentor</a>, OlimpBase (<a href="https://www.olimpbase.org/ind-wcc/wc1972-wch.html">1972</a> e <a href="https://www.olimpbase.org/ind-wcc/wc1981-wch.html">1981</a>) e <a href="https://theweekinchess.com/chessnews/events/world-chess-championship-2023">The Week in Chess 2023</a> e <a href="https://theweekinchess.com/chessnews/events/world-chess-championship-2026">2026</a>. Per <a href="#2026">Ginevra 2026</a> i risultati sono quelli del <a href="https://worldchampionship.fide.com/games">tabellone FIDE</a>.</p>
           </details>
         </div>
       </div>

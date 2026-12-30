@@ -15,10 +15,10 @@ const tag = (name,txt,cls) => {
 };
 const gameName = label => (label[0]==="R" ? "Spareggio rapid " : label[0]==="S" ? "Spareggio classico " : "Partita ")+label.replace(/^([RS]|0)/,"");
 const posterURL = (m,g) => "#"+m.id+(g!==null ? "/"+g : "");
-const exampleList = [["1972","06"],["1886","01"],["1985","16"],["2000","02"],["2016","R4"],["2024","14"]];
+const exampleList = [["1972","06"],["1886","01"],["1985","16"],["2000","02"],["2016","R4"],["2024","14"],["2026","13"]];
 let current, group=matches, activeGame=null, exampleIndex=0, selected=0, selectedStudy=0;
 let diagram=null, requestId=0, which="both";
-const periods=["Tutti","1886–1937","1951–1990","1993–2004","2006–2024"];
+const periods=["Tutti","1886–1937","1951–1990","1993–2004","2006–2026"];
 const studyGroups=["Reykjavík 1972","Profili del 1886","Panoramiche"];
 const cache=new Map();
 
@@ -240,7 +240,7 @@ async function display(m,index){
   $("#posterInfo").hidden=$("#print").hidden=single;
   $("#controls").hidden=$("#single").hidden=!single;
   $("#before").hidden=$("#after").hidden=group.length===1;
-  $("#number").textContent="Match "+m.file.slice(0,2)+" / 48";
+  $("#number").textContent="Match "+m.file.slice(0,2)+" / "+matches.length;
   $("#save").href=files(m);
   $("#place").textContent=m.city+" · "+m.year;
   $("#names").replaceChildren(tag("span",m.a,"red"),tag("span",m.b,"blue"));

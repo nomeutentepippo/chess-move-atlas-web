@@ -4451,6 +4451,71 @@ const atlante = {
      116
     ]
    ]
+  },
+  {
+   "id": "2026",
+   "file": "49_2026_sindarov_gukesh",
+   "year": "2026",
+   "a": "Sindarov",
+   "b": "Gukesh",
+   "city": "Ginevra",
+   "score": "7½ – 5½",
+   "rapid": "",
+   "outcome": "Sindarov vince il match",
+   "games": [
+    [
+     "01",
+     76
+    ],
+    [
+     "02",
+     40
+    ],
+    [
+     "03",
+     120
+    ],
+    [
+     "04",
+     67
+    ],
+    [
+     "05",
+     93
+    ],
+    [
+     "06",
+     50
+    ],
+    [
+     "07",
+     96
+    ],
+    [
+     "08",
+     81
+    ],
+    [
+     "09",
+     81
+    ],
+    [
+     "10",
+     85
+    ],
+    [
+     "11",
+     136
+    ],
+    [
+     "12",
+     66
+    ],
+    [
+     "13",
+     137
+    ]
+   ]
   }
  ],
  "studies": [
@@ -4499,7 +4564,7 @@ const atlante = {
    "src": "studi/contatto_03.jpg"
   },
   {
-   "title": "Panoramica dei poster 37–48",
+   "title": "Panoramica dei poster 37–49",
    "src": "studi/contatto_04.jpg"
   },
   {

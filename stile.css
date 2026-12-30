@@ -41,7 +41,9 @@ h1{font-size:clamp(65px,7.53vw,120px);margin:24px 0 25px;white-space:nowrap}
 h1 span,.guide h2 span,.red{color:var(--red)}
 .blue{color:var(--blue)}
 .intro{font-size:clamp(17px,1.5vw,23px);line-height:1.5;letter-spacing:-.017em;color:#43565a;max-width:23em;text-wrap:pretty}
-.primary{height:54px;background:var(--ink);color:var(--bg);gap:23px;margin-top:32px;font-size:16px;padding:0 24px}
+.heroLinks{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-top:32px}
+.heroLinks .inline,.heroLinks .primary{margin:0}
+.primary{height:54px;background:var(--ink);color:var(--bg);gap:23px;font-size:16px;padding:0 24px}
 .hero figure{display:grid;justify-items:center;min-width:0}
 #example{display:block;width:min(34.5vw,542px);position:relative;cursor:zoom-in}
 .board{width:100%;aspect-ratio:1;display:grid;place-items:center;position:relative}
@@ -179,7 +181,9 @@ dialog::backdrop{background:rgb(10 27 33 / .70)}
   .copy .line{display:none}
   h1{font-size:clamp(45px,13.3vw,82px);margin:16px 0 17px}
   .intro{max-width:25em;font-size:16px;text-wrap:balance;margin:auto}
-  .primary{height:46px;padding:0 20px;margin:21px auto 0;font-size:15px}
+  .heroLinks{justify-content:center;gap:14px 20px;margin-top:21px}
+  .heroLinks .inline{font-size:14px;gap:5px}
+  .primary{height:46px;padding:0 20px;font-size:15px}
   #example{width:min(78vw,390px)}
   figcaption{margin-top:14px;gap:16px;width:100%}
   .meta{font-size:10px}
