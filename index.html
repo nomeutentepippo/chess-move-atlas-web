@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlante delle mosse · Chess Move Atlas</title>
+  <meta name="theme-color" content="#f8f6ee">
+  <meta name="description" content="48 match mondiali di scacchi dal 1886 al 2024. Esplora i poster e segui le traiettorie di 955 partite, mossa per mossa.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Atlante delle mosse · Chess Move Atlas">
+  <meta property="og:description" content="I mondiali di scacchi in 48 poster interattivi, da Steinitz e Zukertort a Gukesh e Ding Liren.">
+  <meta property="og:url" content="https://nomeutentepippo.github.io/chess-move-atlas-web/">
+  <meta property="og:image" content="https://nomeutentepippo.github.io/chess-move-atlas-web/studi/anteprima_partita_06_alpha03.png">
+  <link rel="icon" href="cavallo.svg">
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="poster/26_1972_fischer_spassky.svg" as="fetch" crossorigin>
+  <link rel="stylesheet" href="stile.css">
+  <script defer src="atlante.js"></script>
+  <script defer src="mostra.js"></script>
+</head>
+<body id="inizio">
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  </svg>
+  <a class="skip" href="#poster">Vai ai poster</a>
+  <header class="wrap">
+    <a class="brand" href="#inizio"><img src="cavallo.svg" width="38" height="38" alt="">Chess Move Atlas</a>
+    <nav id="nav" aria-label="Navigazione principale">
+      <a href="#poster">I poster</a><a href="#guida">Come si legge</a><a href="#studi">Studi</a>
+    </nav>
+    <a class="download button" href="https://github.com/nomeutentepippo/chess-move-atlas-web/releases/download/v1.0.0/atlante_mosse_1886_2024.pdf" title="Scarica la raccolta completa, 20,6 MB"><svg aria-hidden="true"><use href="#download"/></svg><span>Scarica il </span>PDF</a>
+    <button id="mobile" class="icon" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button>
+  </header>
+  <main>
+    <section class="wrap hero" aria-labelledby="titolo">
+      <div class="copy">
+        <p class="eyebrow"><span class="line"></span>Mondiali di scacchi&nbsp; / &nbsp;1886–2024</p>
+        <h1 id="titolo">Atlante<br>delle mosse<span>.</span></h1>
+        <p class="intro">Le traiettorie di 955 partite di scacchi in 48 poster. Ogni linea unisce due caselle, ogni colore segue un giocatore.</p>
+        <a class="button primary" href="#poster">Esplora i poster <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <figure aria-label="Partite in primo piano">
+        <a id="example" href="#1972/06" aria-label="Esplora la partita 6 del 1972">
+          <div id="heroBoard" class="board"><img src="studi/anteprima_partita_06_alpha03.png" alt="Fischer e Spassky, sesta partita del 1972"></div>
+        </a>
+        <figcaption>
+          <button class="icon" id="prev" aria-label="Esempio precedente"><svg class="back"><use href="#arrow"/></svg></button>
+          <a id="caption" href="#1972/06" aria-live="polite">
+            <strong><span class="red">Fischer</span> <span class="slash">/</span> <span class="blue">Spassky</span></strong>
+            <span class="meta">Reykjavík, 1972 · Partita 6</span>
+          </a>
+          <button class="icon" id="next" aria-label="Esempio successivo"><svg><use href="#arrow"/></svg></button>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="poster" class="section">
+      <div class="wrap">
+        <div class="sectionHead">
+          <h2>I poster <sup id="total" aria-live="polite">48</sup></h2>
+          <label class="search"><svg aria-hidden="true"><use href="#lens"/></svg><input id="query" type="search" aria-label="Cerca giocatore, anno o città" placeholder="Cerca giocatore, anno o città" autocomplete="off"></label>
+        </div>
+        <div id="periods" role="group" aria-label="Filtra per periodo"></div>
+        <div id="collection"></div>
+        <div id="empty" hidden><p>Nessun match per questa ricerca.</p><button class="button" id="reset">Mostra tutti i poster</button></div>
+        <noscript>Per le schede interattive attiva JavaScript. Puoi anche scaricare il PDF dal collegamento in alto.</noscript>
+      </div>
+    </section>
+    <section id="guida" class="section">
+      <div class="wrap guide">
+        <div><p class="eyebrow"><span class="line"></span>Guida alla lettura</p><h2>Una partita,<br>due colori<span>.</span></h2>
+          <p>La scacchiera si legge con il Bianco in basso. Ogni curva parte dalla casella in cui si trovava il pezzo e finisce dove è arrivato.</p>
+          <a href="#1972/06" class="inline">Prova con Fischer e Spassky <svg aria-hidden="true"><use href="#open"/></svg></a>
+        </div>
+        <div class="guideNotes">
+          <div><svg aria-hidden="true" viewBox="0 0 68 48"><path d="M5 39Q8 -8 63 25" class="red"/><path d="M5 10Q61 56 63 12" class="blue"/></svg><p><strong>I giocatori</strong>Il <b class="red">rosso</b> segue il primo nome del poster e il <b class="blue">blu</b> il secondo, anche quando si scambiano il Bianco e il Nero. Nella scheda puoi isolare un giocatore.</p></div>
+          <div><svg aria-hidden="true" viewBox="0 0 68 48"><path d="M6 32Q28 0 55 27"/><circle cx="55" cy="27" r="9"/></svg><p><strong>Mosse e catture</strong>Un cerchio indica una cattura. L’arrocco lascia due tracce, una per il re e una per la torre. Curve e spessori distinguono i percorsi sovrapposti senza valutare la qualità del gioco.</p></div>
+          <div><svg aria-hidden="true" viewBox="0 0 68 48"><path d="M19 41h30v-5l-4-1-6-15 4-4h-5a7 7 0 1 0-8 0h-5l4 4-6 15-4 1Z" opacity=".65"/></svg><p><strong>La posizione finale</strong>I contorni leggeri dei pezzi mostrano l’ultima posizione registrata. Apri una partita e sposta il cursore per vedere in quale ordine si intrecciano le mosse.</p></div>
+          <details>
+            <summary>Quali mondiali sono inclusi?<svg><use href="#plus"/></svg></summary>
+            <p>La raccolta segue il titolo classico dal 1886 al 2024. Include il match interrotto del 1984–85 e, durante la scissione, i match del 1993, 1995, 2000 e 2004. Restano fuori il ramo FIDE separato, i tornei del 1948 e del 2007 e l’assegnazione senza gioco del 1975.</p>
+            <p>Le 955 partite giocate comprendono 19 spareggi rapid (R). Nel 1892 gli spareggi classici sono segnati con S. Due schede aggiuntive, <a href="#1972/02">1972, partita 2</a> e <a href="#2006/05">2006, partita 5</a>, registrano una sconfitta per forfait senza mosse.</p>
+            <p>I formulari provengono da <a href="https://www.pgnmentor.com/files.html">PGN Mentor</a>, OlimpBase (<a href="https://www.olimpbase.org/ind-wcc/wc1972-wch.html">1972</a> e <a href="https://www.olimpbase.org/ind-wcc/wc1981-wch.html">1981</a>) e <a href="https://theweekinchess.com/chessnews/events/world-chess-championship-2023">The Week in Chess</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap" id="studi">
+      <h2>Studi e prove <sup>13</sup></h2>
+      <p class="summary">Dalle prime linee di Reykjavík ai profili dei giocatori, fino alle tavole d’insieme.</p>
+      <div id="studyFilters" role="group" aria-label="Gruppo di studi"></div>
+      <div id="studies"></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Atlante delle mosse</span><a href="https://github.com/nomeutentepippo/chess-move-atlas-web">GitHub <svg aria-hidden="true"><use href="#open"/></svg></a><a href="#inizio">Torna su <svg aria-hidden="true" class="up"><use href="#arrow"/></svg></a></footer>
+  <dialog id="detail" aria-labelledby="names">
+    <div class="bar">
+      <button id="before" class="icon" aria-label="Match precedente"><svg class="back"><use href="#arrow"/></svg></button>
+      <span id="number"></span>
+      <button id="after" class="icon" aria-label="Match successivo"><svg><use href="#arrow"/></svg></button>
+      <a class="save" download id="save"><svg aria-hidden="true"><use href="#download"/></svg>Poster SVG</a>
+      <button class="icon" id="close" aria-label="Chiudi scheda" autofocus><svg><use href="#x"/></svg></button>
+    </div>
+    <div class="inside">
+      <div class="stage">
+        <button id="print" aria-label="Ingrandisci il poster"><img alt=""><span class="icon"><svg><use href="#expand"/></svg></span></button>
+        <div id="single" hidden><div class="board" id="drawing"></div><p id="result"></p></div>
+      </div>
+      <div class="info">
+        <p class="eyebrow" id="place"></p>
+        <h2 id="names"></h2>
+        <div id="scores"></div><p id="outcome"></p>
+        <div class="modes" role="group" aria-label="Vista del match"><button id="whole">Poster</button><button id="part">Partite</button></div>
+        <div id="posterInfo"><p id="recap"></p><button id="explore" class="inline">Esplora le partite <svg><use href="#arrow"/></svg></button></div>
+        <div id="controls" hidden>
+          <div class="games">
+            <button class="icon" id="backGame" aria-label="Partita precedente"><svg class="back"><use href="#arrow"/></svg></button>
+            <select id="games" aria-label="Scegli una partita"></select>
+            <button class="icon" id="nextGame" aria-label="Partita successiva"><svg><use href="#arrow"/></svg></button>
+          </div>
+          <p id="noMoves" hidden>Forfait. Nessuna mossa registrata.</p>
+          <div id="timeline">
+            <div class="players" role="group" aria-label="Mostra le mosse di"><button id="pA" class="red"></button><button id="pB" class="blue"></button></div>
+            <div class="progress"><span id="san"></span><small id="step"></small></div>
+            <div class="slider"><button id="less" class="icon" aria-label="Mossa precedente"><svg class="back"><use href="#arrow"/></svg></button>
+            <input id="move" type="range" min="0" aria-label="Mosse giocate">
+            <button id="more" class="icon" aria-label="Mossa successiva"><svg><use href="#arrow"/></svg></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="zoom" aria-labelledby="zoomTitle">
+    <div class="bar">
+      <strong id="zoomTitle"></strong>
+      <button id="minusZoom" class="icon" aria-label="Riduci"><svg><use href="#minus"/></svg></button>
+      <button id="plusZoom" class="icon" aria-label="Ingrandisci"><svg><use href="#plus"/></svg></button>
+      <button id="exitZoom" class="icon" aria-label="Chiudi ingrandimento" autofocus><svg><use href="#x"/></svg></button>
+    </div>
+    <div id="pan"><img alt=""></div>
+  </dialog>
+</body>
+</html>
