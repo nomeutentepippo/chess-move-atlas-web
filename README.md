@@ -2,7 +2,7 @@
 
 [**Esplora la galleria interattiva**](https://nomeutentepippo.github.io/chess-move-atlas-web/) · [Scarica i 49 poster in PDF, 20,9 MB](https://github.com/nomeutentepippo/chess-move-atlas-web/releases/download/v1.1.0/atlante_mosse_1886_2026.pdf)
 
-Dal primo match del 1886 a Ginevra 2026, un atlante dei mondiali di scacchi della linea classica. Il progetto ha raccolto le traiettorie di **968 partite** in 49 poster. Ogni colore segue un giocatore anche quando cambia il colore dei pezzi.
+Dal primo match del 1886 a Ginevra 2026, 49 poster raccontano i mondiali di scacchi della linea classica attraverso le traiettorie di **968 partite**. Ogni colore segue un giocatore anche quando cambia il colore dei pezzi.
 
 | [Steinitz / Zukertort · 1886](https://nomeutentepippo.github.io/chess-move-atlas-web/#1886) | [Fischer / Spassky · 1972](https://nomeutentepippo.github.io/chess-move-atlas-web/#1972) | [Sindarov / Gukesh · 2026](https://nomeutentepippo.github.io/chess-move-atlas-web/#2026) |
 | --- | --- | --- |
